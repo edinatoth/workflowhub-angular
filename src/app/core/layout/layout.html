@@ -1,0 +1,30 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar__brand">WorkflowHub</div>
+
+    <nav class="sidebar__nav">
+      <a href="/dashboard" class="sidebar__link sidebar__link--active">Dashboard</a>
+      <a href="#" class="sidebar__link">Workflows</a>
+      <a href="#" class="sidebar__link">Tasks</a>
+      <a href="#" class="sidebar__link">Reports</a>
+      <a href="#" class="sidebar__link">Settings</a>
+    </nav>
+  </aside>
+
+  <div class="layout__main">
+    <header class="topbar">
+      <div>
+        <p class="topbar__eyebrow">Angular Demo</p>
+        <h1>Enterprise Workflow Dashboard</h1>
+      </div>
+
+      <div class="topbar__user">
+        <div class="topbar__avatar">ET</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <ng-content></ng-content>
+    </main>
+  </div>
+</div>

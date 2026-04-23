@@ -1,0 +1,55 @@
+<section class="dashboard">
+  <div class="stats">
+    @for (stat of stats; track stat.label) {
+      <article class="stat-card">
+        <p class="stat-card__label">{{ stat.label }}</p>
+        <h3>{{ stat.value }}</h3>
+      </article>
+    }
+  </div>
+
+  <div class="dashboard__grid">
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Recent Activity</h2>
+      </div>
+
+      <ul class="activity-list">
+        @for (item of activities; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Cases Overview</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of cases; track item.id) {
+              <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.status }}</td>
+                <td>{{ item.priority }}</td>
+                <td>{{ item.owner }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
