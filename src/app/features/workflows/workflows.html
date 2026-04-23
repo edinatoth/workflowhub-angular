@@ -1,1 +1,111 @@
-<p>workflows works!</p>
+<section class="workflows-page">
+  <div class="workflows-page__header">
+    <div>
+      <p class="workflows-page__eyebrow">Workflows</p>
+      <h2>Workflow Management</h2>
+    </div>
+  </div>
+
+  <div class="workflows-layout">
+    <section class="panel panel--list">
+      <div class="filters">
+        <input
+          type="text"
+          placeholder="Search workflows..."
+          [ngModel]="(search$ | async) ?? ''"
+          (ngModelChange)="setSearch($event)"
+        />
+
+        <select
+          [ngModel]="(selectedStatus$ | async) ?? 'All'"
+          (ngModelChange)="setStatus($event)"
+        >
+          <option value="All">All statuses</option>
+          <option value="Open">Open</option>
+          <option value="In Review">In Review</option>
+          <option value="Blocked">Blocked</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      @if (loading$ | async) {
+        <div class="empty-state">
+          <h3>Loading workflows...</h3>
+        </div>
+      } @else {
+        <div class="workflow-list">
+          @if ((filteredWorkflows$ | async)?.length) {
+            @for (item of filteredWorkflows$ | async; track item.id) {
+              <button
+                class="workflow-item"
+                [class.workflow-item--active]="
+                  (selectedWorkflowId$ | async) === item.id
+                "
+                (click)="selectWorkflow(item.id)"
+              >
+                <div class="workflow-item__top">
+                  <span class="workflow-item__id">{{ item.id }}</span>
+                  <span class="badge">{{ item.status }}</span>
+                </div>
+
+                <h3>{{ item.title }}</h3>
+
+                <div class="workflow-item__meta">
+                  <span>{{ item.owner }}</span>
+                  <span>{{ item.priority }}</span>
+                  <span>{{ item.dueDate }}</span>
+                </div>
+              </button>
+            }
+          } @else {
+            <div class="empty-state">
+              <h3>No workflows found</h3>
+              <p>Try changing the search text or filter.</p>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="panel panel--detail">
+      @if (selectedWorkflow$ | async; as workflow) {
+        <div class="detail">
+          <div class="detail__top">
+            <div>
+              <p class="detail__id">{{ workflow.id }}</p>
+              <h3>{{ workflow.title }}</h3>
+            </div>
+
+            <span class="badge">{{ workflow.status }}</span>
+          </div>
+
+          <div class="detail__grid">
+            <div class="detail-card">
+              <span class="detail-card__label">Owner</span>
+              <strong>{{ workflow.owner }}</strong>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-card__label">Priority</span>
+              <strong>{{ workflow.priority }}</strong>
+            </div>
+
+            <div class="detail-card">
+              <span class="detail-card__label">Due date</span>
+              <strong>{{ workflow.dueDate }}</strong>
+            </div>
+          </div>
+
+          <div class="detail__section">
+            <h4>Description</h4>
+            <p>{{ workflow.description }}</p>
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>No workflow selected</h3>
+        </div>
+      }
+    </section>
+  </div>
+</section>
